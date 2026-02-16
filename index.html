@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magical Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Comic Sans MS, cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(270deg, red, orange, yellow, green, blue, purple);
+            background-size: 1200% 1200%;
+            animation: rainbow 10s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            width: 300px;
+            position: relative;
+        }
+
+        h2 {
+            color: hotpink;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 15px;
+            border: 2px solid lightblue;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: hotpink;
+            box-shadow: 0 0 10px hotpink;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(to right, pink, purple);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .shake {
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .unicorn {
+            position: absolute;
+            font-size: 30px;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .u1 { top: 10%; left: 10%; }
+        .u2 { bottom: 15%; right: 10%; }
+
+        #welcome {
+            margin-top: 10px;
+            font-size: 14px;
+            color: purple;
+        }
+    </style>
+</head>
+<body>
+
+<div class="unicorn u1">🦄</div>
+<div class="unicorn u2">🌈</div>
+
+<div class="login-box" id="box">
+    <h2>🌟 Magic Login 🌟</h2>
+
+    <input type="text" id="name" placeholder="Enter your name 😊">
+    <input type="password" id="pass" placeholder="Secret password 🔐">
+
+    <button onclick="login()">✨ Enter Magic World ✨</button>
+
+    <div id="welcome"></div>
+</div>
+
+<script>
+function login() {
+    let name = document.getElementById("name").value;
+    let box = document.getElementById("box");
+
+    if (name === "") {
+        box.classList.add("shake");
+        setTimeout(() => box.classList.remove("shake"), 400);
+        alert("Oops! Please enter your name 😊");
+    } else {
+        localStorage.setItem("kidName", name);
+
+        document.getElementById("welcome").innerHTML =
+            "Welcome, " + name + "! 🌈 Loading magic...";
+
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>

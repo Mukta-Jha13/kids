@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Friends</title>
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            text-align: center;
+            background: linear-gradient(to right, lightblue, pink, yellow);
+        }
+
+        .box {
+            background: white;
+            margin: 40px auto;
+            padding: 20px;
+            width: 320px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        input {
+            display: block;
+            margin: 8px auto;
+            padding: 6px;
+            border-radius: 10px;
+            width: 85%;
+        }
+
+        .submit-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(to right, green, blue, purple);
+        }
+
+        /* Small + button in corner */
+        .add-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: hotpink;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🦄 Add Your Friends 🌟</h1>
+
+<button class="add-btn" onclick="addFriend()">+</button>
+
+<div id="friendsContainer">
+    <!-- Friend forms will appear here -->
+</div>
+
+<button class="submit-btn" onclick="submitAll()">Submit All 🌈</button>
+
+<script>
+let friendCount = 0;
+
+function addFriend() {
+    friendCount++;
+
+    const container = document.getElementById("friendsContainer");
+
+    const div = document.createElement("div");
+    div.className = "box";
+
+    div.innerHTML = `
+        <h3>Friend ${friendCount}</h3>
+        <input type="text" placeholder="Name" id="name${friendCount}">
+        <input type="text" placeholder="Favorite Food" id="food${friendCount}">
+        <input type="text" placeholder="Favorite Color" id="color${friendCount}">
+    `;
+
+    container.appendChild(div);
+}
+
+function submitAll() {
+    let friends = [];
+
+    for (let i = 1; i <= friendCount; i++) {
+        let friend = {
+            name: document.getElementById("name" + i).value,
+            food: document.getElementById("food" + i).value,
+            color: document.getElementById("color" + i).value
+        };
+        friends.push(friend);
+    }
+
+    localStorage.setItem("friendsData", JSON.stringify(friends));
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

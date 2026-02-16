@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Friends Info</title>
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            text-align: center;
+            background: linear-gradient(to right, pink, yellow, lightblue);
+        }
+
+        .bubble {
+            display: inline-block;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            color: white;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .color1 { background: hotpink; }
+        .color2 { background: purple; }
+        .color3 { background: green; }
+        .color4 { background: orange; }
+        .color5 { background: blue; }
+    </style>
+</head>
+<body>
+
+<h1>🌈 All Your Friends 🦄</h1>
+
+<div id="friendsDisplay"></div>
+
+<script>
+let friends = JSON.parse(localStorage.getItem("friendsData")) || [];
+let container = document.getElementById("friendsDisplay");
+
+let colors = ["color1", "color2", "color3", "color4", "color5"];
+
+friends.forEach((friend, index) => {
+    let div = document.createElement("div");
+    div.className = "bubble " + colors[index % colors.length];
+
+    div.innerHTML = `
+        <strong>${friend.name}</strong><br><br>
+        🍕 ${friend.food}<br>
+        🎨 ${friend.color}
+    `;
+
+    container.appendChild(div);
+});
+</script>
+
+</body>
+</html>

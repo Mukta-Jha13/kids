@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Magical Questions</title>
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            text-align: center;
+            margin: 0;
+            overflow-x: hidden;
+            background: linear-gradient(270deg, red, orange, yellow, green, blue, purple);
+            background-size: 1000% 1000%;
+            animation: rainbowBG 12s ease infinite;
+        }
+
+        @keyframes rainbowBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        h1 {
+            color: white;
+            margin-top: 30px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .box {
+            background: white;
+            margin: 30px auto;
+            padding: 20px;
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 15px;
+            width: 85%;
+            border: 2px solid lightblue;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: hotpink;
+            box-shadow: 0 0 10px hotpink;
+        }
+
+        .next-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(to right, pink, purple, blue);
+            transition: 0.3s;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Flying unicorn */
+        .flying-unicorn {
+            position: fixed;
+            font-size: 30px;
+            left: -50px;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { left: -50px; top: 70%; }
+            50% { top: 30%; }
+            100% { left: 110%; top: 60%; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌈 Magical Fun Questions 🦄</h1>
+
+<div class="box">
+    <input type="text" class="magic-input" placeholder="Favorite food? 🍕">
+    <input type="text" class="magic-input" placeholder="Favorite color? 🎨">
+    <input type="text" class="magic-input" placeholder="Favorite animal? 🐶">
+    <input type="text" class="magic-input" placeholder="Favorite game? 🎮">
+
+    <button class="next-btn" onclick="goNext()">Next ➡️</button>
+</div>
+
+<script>
+// Make unicorn fly when typing
+let inputs = document.querySelectorAll(".magic-input");
+
+inputs.forEach(input => {
+    input.addEventListener("input", () => {
+        createUnicorn();
+    });
+});
+
+function createUnicorn() {
+    let unicorn = document.createElement("div");
+    unicorn.className = "flying-unicorn";
+    unicorn.innerHTML = "🦄";
+
+    // Random vertical start position
+    unicorn.style.top = Math.random() * 80 + "%";
+
+    document.body.appendChild(unicorn);
+
+    // Remove after animation
+    setTimeout(() => {
+        unicorn.remove();
+    }, 3000);
+}
+
+function goNext() {
+    window.location.href = "friend.html";
+}
+</script>
+
+</body>
+</html>
